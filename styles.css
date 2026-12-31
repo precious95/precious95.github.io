@@ -98,19 +98,24 @@ img { display:block;max-width:100%;height:auto }
 .portrait-frame:has(.photo:focus-visible)::before { inset:-4px;background:var(--link) }
 .photo { position:relative;height:100%;touch-action:pan-y pinch-zoom }
 .photo img { user-select:none }
-.photo.nasa img { width:100%;height:100%;object-fit:cover;object-position:50% 46% }
-/* Keep the AGU letters and shoes inside the curve. Fill the extra space with
-   the left wall and lower-right carpet from the same photo, only in this frame. */
-.photo.agu {
-  --agu:url("assets/agu.webp?v=2");
-  display:grid;grid-template:auto 1fr / minmax(0,1fr);background-color:#665956;
+.photo.agu { background:#2b59bc }
+.photo.agu img {
+  position:absolute;width:99%;height:auto;left:6.8%;top:-16%;
+  clip-path:url("#agu-foreground");
 }
-.photo.agu::before,.photo.agu img { grid-area:1 / 1;margin-top:-3.6% }
-.photo.agu::before { content:"";background:var(--agu) left / 680% 100% no-repeat }
-.photo.agu img { width:91%;height:auto;justify-self:end }
-.photo.agu::after {
-  content:"";
-  background:linear-gradient(#20171e38,#20172ca8),var(--agu) right bottom / 880% 770% no-repeat;
+/* Show more of the tall photo. Continue its two edges into the side margins. */
+.photo.nasa {
+  --focus:75%;
+  display:grid;grid-template:100% / 8.5% 84% 7.5%;
+}
+.photo.nasa::before,.photo.nasa::after {
+  content:"";filter:blur(3px);transform:scaleX(1.45);
+  background:url("assets/nasa-exhibit.webp") left var(--focus) / 1900% 160% no-repeat;
+}
+.photo.nasa::after { background-position:right var(--focus) }
+.photo.nasa img {
+  width:100%;height:100%;z-index:1;object-fit:cover;object-position:50% var(--focus);
+  mask-image:linear-gradient(to right,transparent,#000 2% 98%,transparent);
 }
 .portrait-controls { display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px }
 .portrait-controls button { display:grid;place-items:center;width:44px;height:44px;border-radius:50% }
