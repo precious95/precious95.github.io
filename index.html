@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181625">
+  <script>
+    // Start dark and restore an explicit light preference before the first paint.
+    try {
+      if (localStorage.getItem("portfolio-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+      }
+    } catch {}
+  </script>
+  <title>Precious Ebiendele | Atmospheric Science</title>
+  <meta name="description" content="Research and publications by Precious Ebiendele on atmospheric dust, wildfire smoke, lightning and climate downscaling with deep learning.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Precious Ebiendele",
+    "jobTitle": "PhD Student",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "University of California, Merced"},
+    "knowsAbout": ["Atmospheric dust", "Wildfire aerosols", "Lightning", "Climate downscaling", "WRF-Chem", "High-performance computing", "PyTorch", "Python", "NCAR Command Language"],
+    "sameAs": ["https://orcid.org/0000-0002-1198-8726","https://scholar.google.com/citations?user=uAX-xsEAAAAJ","https://github.com/precious95"]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.6A9.3 9.3 0 0 1 10.3 3a9.35 9.35 0 1 0 10.7 10.6Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m7 1-1.4 1.4M22 12h-2m-1 7-1.4-1.4M12 22v-2m-7-1 1.4-1.4M2 12h2m1-7 1.4 1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.2 11.45 3.75 3.07a.74.74 0 0 0-1.01.88L5.5 12l-2.76 8.05a.74.74 0 0 0 1.01.88l17.45-8.38c.51-.25.51-.85 0-1.1ZM5.5 12h8"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="1.8" width="14" height="20.4" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.3" y="9" width="3.3" height="11" rx=".3"/><circle cx="5" cy="4.9" r="1.7"/><path d="M10.2 20V9h3.25v1.65c1.85-3.06 7.3-2.59 7.3 2.78V20H17.4v-6.06a1.98 1.98 0 0 0-3.96 0V20Z"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="m1.5 9 10.5-5 10.5 5L12 14 1.5 9ZM5 11v5.5c4.5 3.2 9.5 3.2 14 0V11m3.5-2v7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M8.4 21v-2.9c-4.4 1.4-4.2-2-6.1-2.6m13.2 5.6v-3.6c0-1.1-.28-1.85-1-2.46 3.4-.4 6.8-1.72 6.8-7.19a5.57 5.57 0 0 0-1.48-3.37c.15-.64.46-1.74-.15-3.28-1.27-.14-3.06.67-4.26 1.57a15.44 15.44 0 0 0-7 0C7.27 1.91 5.3 1 4.12 1.2c-.58 1.45-.3 2.64-.09 3.28A5.28 5.28 0 0 0 2.5 7.95c0 5.36 3.28 6.72 6.67 7.08-.6.58-.77 1.27-.77 2.46"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.9v14C5 18 9 18 12 20c3-2 7-2 10-1.1v-14C19 4 15 4 12 6Zm0 0v14"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M11 2c.8 4.7-6.7 7.6-6.7 13.1A7.55 7.55 0 0 0 12 22a7.7 7.7 0 0 0 7.8-7.8c0-1.77-.35-3.8-2-6-.44 2.35-1.62 3.54-2.49 3.74C16.58 8.1 14.48 4.1 11 2Z"/><path d="M12 21.8c-4.3 0-4.1-4.7 0-8.4 4 3.7 4.25 8.4 0 8.4Z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 16a5 5 0 1 1 .3-10A7 7 0 0 1 20 9a3.5 3.5 0 0 1-1 7M11 14l-1 3m5-3-1 3m-5 3-.5 1.5m5-1.5-.5 1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="#home">Precious Ebiendele</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact Me</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Use light mode" title="Use light mode" hidden><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button id="menu" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false" hidden><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" aria-labelledby="hello" class="wrap hero">
+      <div class="hero-main">
+        <div class="socials" role="group" aria-label="Research profiles">
+          <a href="https://www.linkedin.com/in/ebiendele-precious-326435159/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=uAX-xsEAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg></a>
+          <a href="https://github.com/precious95" aria-label="GitHub" title="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg></a>
+        </div>
+        <div class="intro">
+          <h1 id="hello">Hi, I’m Precious</h1>
+          <p class="occupation">Atmospheric scientist</p>
+          <p>I study dust and wildfire smoke aerosols in the western United States. I also develop deep learning emulators that downscale climate data to high-resolution grids for environmental impact studies.</p>
+          <a class="button" href="#contact">Contact Me <svg class="icon send" aria-hidden="true"><use href="#i-send"/></svg></a>
+        </div>
+        <a class="photo" href="assets/agu.webp" data-caption="At the American Geophysical Union meeting" aria-label="View my full AGU photograph">
+          <!-- The SVG masks display the original AGU photo over the violet shape. -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="1068 728 376 351" role="img" aria-label="Precious Ebiendele">
+            <defs>
+              <path id="frame" d="M1256 729 C1364 729 1442 770 1442 864 C1442 972 1355 1077 1256 1077 C1166 1077 1069 937 1069 849 C1069 770 1153 729 1256 729Z"/>
+              <clipPath id="outer"><use href="#frame"/></clipPath>
+              <clipPath id="person">
+                <path d="M1212 816 Q1208 805 1210 794 C1210 787 1212 780 1221 779 Q1222 775 1229 775 L1234 773 1238 774 1240 772 1245 773 1249 772 1252 773 1255 771 1259 774 Q1266 774 1270 782 Q1278 787 1277 800 L1276 813 Q1279 815 1277 825 L1276 835 1274 839 1276 844 1281 851 1287 854 1291 861 1296 864 1298 868 1311 869 1322 872 1332 878 1339 884 1346 888 Q1360 898 1364 919 Q1374 945 1379 980 L1384 1009 Q1386 1034 1378 1052 L1371 1087 H1161 L1152 1060 Q1144 1035 1146 1000 L1147 965 1152 941 Q1154 893 1185 881 L1190 875 1195 872 1203 870 1206 862 1214 859 1219 854 1215 842 Q1211 836 1212 826Z"/>
+              </clipPath>
+            </defs>
+            <use href="#frame" fill="currentColor"/>
+            <g clip-path="url(#outer)">
+              <image clip-path="url(#person)" href="assets/agu.webp" x="0" y="0" width="2048" height="1536"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+      <a href="#about" class="scroll"><svg class="icon mouse" aria-hidden="true"><use href="#i-mouse"/></svg> Scroll down <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </section>
+
+    <section class="wrap block" id="about" aria-labelledby="about-title">
+      <div class="heading">
+        <h2 id="about-title">About Me</h2>
+        <p>My background</p>
+      </div>
+      <div class="about-grid">
+        <a class="japan" href="assets/japan.webp" data-caption="In Japan" aria-label="View my full photo from Japan">
+          <img src="assets/japan.webp" width="720" height="1280" alt="Precious walking toward a temple gate in Japan">
+        </a>
+        <div class="bio">
+          <p>I studied meteorology at the Federal University of Technology Akure in Nigeria, then moved to Japan for a master’s in engineering at the University of Tsukuba.</p>
+          <p>I’m currently a PhD student at UC Merced.</p>
+          <a class="button" href="#publications">My Publications <svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="research" aria-labelledby="research-title">
+      <div class="heading">
+        <h2 id="research-title">Research</h2>
+        <p>Dust, smoke and regional climate</p>
+      </div>
+      <div id="smoke-lightning" class="current-study">
+        <p class="project-label">Current project</p>
+        <h3>Does wildfire smoke affect lightning in California?</h3>
+        <p>I’m using WRF-Chem to simulate how smoke aerosols affected lightning during California’s August 2020 wildfires.</p>
+        <figure>
+          <a class="smoke-figure" href="assets/wrf-chem-california-aod550.webp" data-caption="WRF-Chem simulations of aerosol optical depth at 550 nm" aria-label="Enlarge the three California aerosol optical depth maps">
+            <img src="assets/wrf-chem-california-aod550.webp" width="2048" height="710" loading="lazy" alt="California maps showing a band of higher aerosol optical depth in the north with fire emissions enabled, low values with emissions disabled, and their difference.">
+          </a>
+          <figcaption>
+            <span>Simulated aerosol optical depth at 550 nm with and without fire emissions. The right panel shows the difference between the runs (Fire-ON minus Fire-Off).</span>
+            <span class="map-actions">
+              <button type="button" id="compare-maps" hidden aria-haspopup="dialog">Compare maps</button>
+              <a href="assets/wrf-chem-california-aod550.webp" download="WRF-Chem-California-AOD550.webp">Download <svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg></a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <div id="dust" class="study">
+          <figure id="plume">
+            <a class="figure-image" href="assets/central-valley-2021-10-11.webp" data-caption="Dust plume on October 11, 2021" aria-label="Open the full twelve-panel dust plume figure">
+              <img src="assets/central-valley-2021-10-11.webp" width="794" height="1222" alt="Hourly GOES Dust RGB imagery of a pink dust plume moving south through California’s Central Valley from 08:00 to 19:00 local time.">
+            </a>
+            <div class="timeline" hidden>
+              <button type="button" id="play" aria-label="Play satellite sequence" title="Play satellite sequence"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 16 9 4 16Z"/></svg></button>
+              <input id="hour" type="range" min="8" max="19" step="1" value="14" aria-label="Hour of October 11, 2021, local time">
+              <output for="hour" id="clock">14:00</output>
+            </div>
+            <figcaption>Dust plume on October 11, 2021<br><a href="https://doi.org/10.1029/2026JD046348">Ebiendele et al. (2026), Fig. S3</a></figcaption>
+          </figure>
+        <div class="case-text">
+          <h3>Tracking dust across California’s Central Valley</h3>
+          <p>On October 11, 2021, a weather station in Stockton recorded dust around 8:50&nbsp;a.m. About three hours later, a station in Porterville picked it up too.</p>
+          <p>In the satellite images, you can follow the pink plume as it travels south. We compared events like this one to identify the weather patterns behind autumn dust storms.</p>
+          <dl class="numbers">
+            <div><dt>20</dt><dd>Years of<br>observations</dd></div>
+            <div><dt>15</dt><dd>Weather<br>stations</dd></div>
+            <div><dt>4</dt><dd>Weather<br>patterns</dd></div>
+          </dl>
+          <a class="text-link" href="https://doi.org/10.1029/2026JD046348">Read the study <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </div>
+      <div class="topics">
+        <details>
+          <summary><svg class="icon fire" aria-hidden="true"><use href="#i-fire"/></svg><span>Wildfire aerosols<small>Smoke, sunlight and lightning</small></span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>I’m comparing surface temperatures and atmospheric instability in the two simulations to see where smoke has the strongest effect.</p>
+          <a class="text-link" href="#smoke-lightning">View the WRF-Chem project <svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></a>
+        </details>
+        <details>
+          <summary><svg class="icon cloud" aria-hidden="true"><use href="#i-cloud"/></svg><span>Climate downscaling<small>AI and the West African monsoon</small></span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+          <p>How much local rainfall detail can we recover from a global climate model? We tested five neural networks to downscale summer monsoon rainfall from a 200&nbsp;km grid to a 25&nbsp;km grid.</p>
+          <a class="text-link" href="#monsoon">View the paper <svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></a>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap block" id="skills" aria-labelledby="skills-title">
+      <div class="heading">
+        <h2 id="skills-title">Skills</h2>
+        <p>Tools I use in my research</p>
+      </div>
+      <ul class="skill-list">
+        <li>
+          <a href="https://www2.acom.ucar.edu/wrf-chem">
+            <span class="tool-image">
+              <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3.1" stroke-linecap="round">
+                <path fill="#dbf2ff" stroke="#377ace" d="M11 30a8 8 0 0 1 .3-16 12 12 0 0 1 22.9-1.2A8.7 8.7 0 0 1 37 30"/>
+                <path stroke="#2e72c7" d="M10 23h14c5 0 5-6 1-6M5 30h21c7 0 7 9 1 9M12 37h4"/>
+                <circle cx="39" cy="37" r="2.8" fill="#f19a46"/><circle cx="35" cy="23" r="2.3" fill="#f19a46"/>
+              </svg>
+            </span>
+            <strong>WRF-Chem</strong>
+            <span>Smoke and dust simulations</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://slurm.schedmd.com/overview.html" title="Slurm workload manager">
+            <span class="tool-image">
+              <svg viewBox="0 0 48 48" aria-hidden="true" stroke-linejoin="round">
+                <g stroke="#6051ba" stroke-width="2.6" fill="#ebe9ff">
+                  <rect x="6" y="4" width="36" height="13" rx="3"/>
+                  <rect x="6" y="21" width="36" height="13" rx="3"/>
+                  <path d="M24 34v8M8 42h32M24 10.5h12M24 27.5h12" stroke-linecap="round"/>
+                </g>
+                <g fill="#6254c2"><circle cx="12" cy="10.5" r="2"/><circle cx="12" cy="27.5" r="2"/><circle cx="8" cy="42" r="2.5"/><circle cx="40" cy="42" r="2.5"/></g>
+                <g fill="#17ab9e"><circle cx="18" cy="10.5" r="2"/><circle cx="18" cy="27.5" r="2"/><circle cx="24" cy="42" r="3"/></g>
+              </svg>
+            </span>
+            <strong>HPC</strong>
+            <span>High-performance computing with Slurm</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://pytorch.org/">
+            <span class="tool-image"><img src="assets/tools/pytorch-original.svg" width="48" height="48" loading="lazy" alt="PyTorch logo"></span>
+            <strong>PyTorch</strong>
+            <span>Deep learning models for downscaling</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.python.org/">
+            <span class="tool-image"><img src="assets/tools/python-original.svg" width="48" height="48" loading="lazy" alt="Python logo"></span>
+            <strong>Python</strong>
+            <span>Satellite and model data analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ncl.ucar.edu/" title="NCAR Command Language">
+            <span class="tool-image"><img class="ncl" src="assets/tools/ncl.jpg" width="1000" height="709" loading="lazy" alt="NCAR Command Language logo"></span>
+            <strong>NCL</strong>
+            <span>Weather and climate maps</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap block" id="publications" aria-labelledby="pub-heading">
+      <div class="heading">
+        <h2 id="pub-heading">Publications</h2>
+        <p>Selected papers and preprints</p>
+      </div>
+      <div class="paper-list">
+        <article id="valley" data-key="Ebiendele2026Dust">
+          <div class="venue"><time>2026</time><em>Journal of Geophysical Research: Atmospheres</em></div>
+          <div class="paper">
+            <h3><a href="https://doi.org/10.1029/2026JD046348">Characterization and Meteorological Drivers of Dust Events Over California’s Central Valley</a></h3>
+            <p class="authors"><strong>Precious Ebiendele</strong>, Adeyemi A. Adebiyi, John T. Abatzoglou, Karin Ardon-Dryer, Md. Minhazul Kibria &amp; Cade Hogle</p>
+            <div class="links paper-actions"><a href="https://doi.org/10.1029/2026JD046348">Paper</a><a href="https://github.com/precious95/Synoptic-DustEvents_CentralValley">Code</a><a href="assets/central-valley-2021-10-11.webp" class="view-figure">Full figure</a><a href="#dust">Plume viewer</a></div>
+          </div>
+        </article>
+        <article id="atlantic" data-key="Ebiendele2026Atlantic">
+          <div class="venue"><time>2026</time><em>EarthArXiv preprint</em></div>
+          <div class="paper">
+            <h3><a href="https://doi.org/10.31223/X5ZN45">Northward Dust-Induced Shift of Tropical Atlantic Precipitation in CMIP6 Models</a></h3>
+            <p class="authors"><strong>Precious Ebiendele</strong>, Adeyemi A. Adebiyi, John Abatzoglou, Ryan J. Kramer, Akintomide A. Akinsanola, Paul Adigun &amp; Ian Chang</p>
+            <p class="finding">In five of seven climate models, doubling atmospheric dust shifted the tropical Atlantic rain belt northward.</p>
+            <div class="links paper-actions"><a href="https://doi.org/10.31223/X5ZN45">Preprint</a></div>
+          </div>
+        </article>
+        <article id="heatwaves" data-key="Kalashnikov2026Heatwaves">
+          <div class="venue"><time>2026</time><em>Science Advances</em></div>
+          <div class="paper">
+            <h3><a href="https://doi.org/10.1126/sciadv.aea1277">Heatwaves enable wildfire activity in the western United States</a></h3>
+            <p class="authors">Dmitri A. Kalashnikov, John T. Abatzoglou, Emily L. Williams, Cong Yin, Madhulika Gurazada, Mukesh Kumar, Ashwin P. Thomas &amp; <strong>Precious E. Ebiendele</strong></p>
+            <p class="finding">From 2001 to 2024, heatwaves and the five days that followed them accounted for 42% of the warm-season area burned in the western U.S.</p>
+            <div class="links paper-actions"><a href="https://doi.org/10.1126/sciadv.aea1277">Paper</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13274587/">Open access</a></div>
+          </div>
+        </article>
+        <article id="solar" data-key="Adigun2026Solar">
+          <div class="venue"><time>2026</time><em>Renewable Energy</em></div>
+          <div class="paper">
+            <h3><a href="https://doi.org/10.1016/j.renene.2025.124658">Physics-constrained deep learning bias correction of CMIP6 solar radiation over Africa and its implications for solar power planning in a changing climate</a></h3>
+            <p class="authors">Paul Adigun, Koji Dairaku &amp; <strong>Precious Ebiendele</strong></p>
+            <p class="finding">We used the physics of radiative transfer to train a neural network to correct estimates of solar radiation at the surface. Across Africa, the corrections reduced mean absolute errors by 70–85%.</p>
+            <div class="links paper-actions"><a href="https://doi.org/10.1016/j.renene.2025.124658">Paper</a><a href="https://github.com/pauladigun/PhysConDL-Solar-Bias-Correction">Code</a></div>
+          </div>
+        </article>
+        <article id="monsoon" data-key="Ebiendele2025Downscaling">
+          <div class="venue"><time>2025</time><em>Climate Dynamics</em></div>
+          <div class="paper">
+            <h3><a href="https://doi.org/10.1007/s00382-025-07865-8">DEEP learning downscaling of West Africa summer monsoon precipitation flow: exploring added value</a></h3>
+            <p class="authors"><strong>Precious Ebiendele</strong>, Koji Dairaku &amp; Paul Adigun</p>
+            <p class="finding">We tested five neural networks for downscaling West African summer rainfall from a 200 km grid to a 25 km grid.</p>
+            <div class="links paper-actions"><a href="https://doi.org/10.1007/s00382-025-07865-8">Paper</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="pub-end">
+        <a class="text-link" href="https://scholar.google.com/citations?user=uAX-xsEAAAAJ&amp;hl=en">Google Scholar <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a class="text-link" href="assets/selected.bib" download="Ebiendele-selected.bib">Download BibTeX <svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg></a>
+      </div>
+    </section>
+
+    <section class="wrap block" id="contact" aria-labelledby="contact-title">
+      <div class="heading">
+        <h2 id="contact-title">Contact Me</h2>
+        <p>Open to collaborations</p>
+      </div>
+      <div class="connect">
+        <p>If you’re tracking dust in another region, I’d love to compare observations. I’m also interested in working with people who model wildfire smoke or use machine learning to downscale climate data.</p>
+        <div class="contact-links">
+          <div class="direct">
+            <a class="email" href="mailto:eebiendele@ucmerced.edu"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg><span>eebiendele@ucmerced.edu</span></a>
+            <button id="copy-email" title="Copy email address" aria-label="Copy email address" type="button" hidden><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          </div>
+          <span id="email-status" role="status"></span>
+          <a href="https://www.linkedin.com/in/ebiendele-precious-326435159/"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+          <a href="https://orcid.org/0000-0002-1198-8726"><svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg> ORCID</a>
+        </div>
+      </div>
+      <section id="earth-system" aria-label="Interactive globe and atmospheric equations">
+        <!-- Globe terrain from Natural Earth II. Cloud data by Reto Stöckli, NASA Goddard, Blue Marble (2002). -->
+        <figure class="earth">
+          <div class="orbit">
+            <svg class="orbit-lines" viewBox="0 0 1000 636" aria-hidden="true"><defs><linearGradient id="orb-colors" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#b8a0ff"/><stop offset=".56" stop-color="#80beff"/><stop offset="1" stop-color="#70e4d8"/></linearGradient></defs><g fill="none"><circle cx="500" cy="318" r="208" stroke="url(#orb-colors)" stroke-width="1.1" opacity=".72"/><path stroke="url(#orb-colors)" d="M508.75 123.2L508.88 120.2M517.48 123.79L517.75 120.8M526.18 124.76L526.58 121.79M534.82 126.13L535.35 123.18M543.39 127.89L544.73 122.04M551.88 130.03L552.68 127.14M560.26 132.54L561.19 129.69M568.52 135.43L569.57 132.63M576.64 138.69L577.82 135.93M584.61 142.31L587.21 136.91M592.4 146.28L593.83 143.64M600.02 150.6L601.55 148.03M607.42 155.26L609.08 152.75M614.62 160.24L616.38 157.81M621.58 165.54L625.32 160.85M628.3 171.15L630.27 168.89M634.76 177.06L636.83 174.89M640.94 183.24L643.11 181.17M646.85 189.7L649.11 187.73M657.76 203.38L660.19 201.62M662.74 210.58L665.25 208.92M667.4 217.98L669.97 216.45M671.72 225.6L674.36 224.17M675.69 233.39L681.09 230.79M679.31 241.36L682.07 240.18M682.57 249.48L685.37 248.43M685.46 257.74L688.31 256.81M687.97 266.12L690.86 265.32M690.11 274.61L695.96 273.27M691.87 283.18L694.82 282.65M693.24 291.82L696.21 291.42M694.21 300.52L697.2 300.25M694.8 309.25L697.8 309.12M695 318L701 318M694.8 326.75L697.8 326.88M694.21 335.48L697.2 335.75M693.24 344.18L696.21 344.58M691.87 352.82L694.82 353.35M687.97 369.88L690.86 370.68M685.46 378.26L688.31 379.19M682.57 386.52L685.37 387.57M679.31 394.64L682.07 395.82M675.69 402.61L681.09 405.21M671.72 410.4L674.36 411.83M667.4 418.02L669.97 419.55M662.74 425.42L665.25 427.08M657.76 432.62L660.19 434.38M652.46 439.58L657.15 443.32M646.85 446.3L649.11 448.27M640.94 452.76L643.11 454.83M634.76 458.94L636.83 461.11M628.3 464.85L630.27 467.11M621.58 470.46L625.32 475.15M614.62 475.76L616.38 478.19M607.42 480.74L609.08 483.25M600.02 485.4L601.55 487.97M592.4 489.72L593.83 492.36M576.64 497.31L577.82 500.07M568.52 500.57L569.57 503.37M560.26 503.46L561.19 506.31M551.88 505.97L552.68 508.86M543.39 508.11L544.73 513.96M534.82 509.87L535.35 512.82M526.18 511.24L526.58 514.21M517.48 512.21L517.75 515.2M508.75 512.8L508.88 515.8M500 513L500 519M491.25 512.8L491.12 515.8M482.52 512.21L482.25 515.2M473.82 511.24L473.42 514.21M465.18 509.87L464.65 512.82M456.61 508.11L455.27 513.96M448.12 505.97L447.32 508.86M439.74 503.46L438.81 506.31M431.48 500.57L430.43 503.37M423.36 497.31L422.18 500.07M407.6 489.72L406.17 492.36M399.98 485.4L398.45 487.97M392.58 480.74L390.92 483.25M385.38 475.76L383.62 478.19M378.42 470.46L374.68 475.15M371.7 464.85L369.73 467.11M365.24 458.94L363.17 461.11M359.06 452.76L356.89 454.83M353.15 446.3L350.89 448.27M347.54 439.58L342.85 443.32M342.24 432.62L339.81 434.38M337.26 425.42L334.75 427.08M332.6 418.02L330.03 419.55M328.28 410.4L325.64 411.83M324.31 402.61L318.91 405.21M320.69 394.64L317.93 395.82M317.43 386.52L314.63 387.57M314.54 378.26L311.69 379.19M312.03 369.88L309.14 370.68M308.13 352.82L305.18 353.35M306.76 344.18L303.79 344.58M305.79 335.48L302.8 335.75M305.2 326.75L302.2 326.88M305 318L299 318M305.2 309.25L302.2 309.12M305.79 300.52L302.8 300.25M306.76 291.82L303.79 291.42M308.13 283.18L305.18 282.65M309.89 274.61L304.04 273.27M312.03 266.12L309.14 265.32M314.54 257.74L311.69 256.81M317.43 249.48L314.63 248.43M320.69 241.36L317.93 240.18M324.31 233.39L318.91 230.79M328.28 225.6L325.64 224.17M332.6 217.98L330.03 216.45M337.26 210.58L334.75 208.92M342.24 203.38L339.81 201.62M353.15 189.7L350.89 187.73M359.06 183.24L356.89 181.17M365.24 177.06L363.17 174.89M371.7 171.15L369.73 168.89M378.42 165.54L374.68 160.85M385.38 160.24L383.62 157.81M392.58 155.26L390.92 152.75M399.98 150.6L398.45 148.03M407.6 146.28L406.17 143.64M415.39 142.31L412.79 136.91M423.36 138.69L422.18 135.93M431.48 135.43L430.43 132.63M439.74 132.54L438.81 129.69M448.12 130.03L447.32 127.14M456.61 127.89L455.27 122.04M465.18 126.13L464.65 123.18M473.82 124.76L473.42 121.79M482.52 123.79L482.25 120.8M491.25 123.2L491.12 120.2" opacity=".55" stroke-width="1.3"/><path d="M338.35 187.1 L305 145" stroke="#a9b4ff" stroke-width="1.3" opacity=".67"/><path d="M661.65 187.1 L695 145" stroke="#a9b4ff" stroke-width="1.3" opacity=".67"/><path d="M500 110 L500 94" stroke="#c4afff" stroke-width="1.3" opacity=".67"/><path d="M296.55 361.25 L255 358" stroke="#8fd6ff" stroke-width="1.3" opacity=".67"/><path d="M703.45 361.25 L745 358" stroke="#8fd6ff" stroke-width="1.3" opacity=".67"/><path d="M405.57 503.33 L365 534" stroke="#80e2d6" stroke-width="1.3" opacity=".67"/><path d="M594.43 503.33 L635 534" stroke="#80e2d6" stroke-width="1.3" opacity=".67"/><g transform="translate(338.35 187.1)" class="anchor-1" fill="#a9b4ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#a9b4ff"/><circle r="4"/></g><g transform="translate(661.65 187.1)" class="anchor-2" fill="#a9b4ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#a9b4ff"/><circle r="4"/></g><g transform="translate(500 110)" class="anchor-3" fill="#c4afff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#c4afff"/><circle r="4"/></g><g transform="translate(296.55 361.25)" class="anchor-4" fill="#8fd6ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#8fd6ff"/><circle r="4"/></g><g transform="translate(703.45 361.25)" class="anchor-5" fill="#8fd6ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#8fd6ff"/><circle r="4"/></g><g transform="translate(405.57 503.33)" class="anchor-6" fill="#80e2d6"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#80e2d6"/><circle r="4"/></g><g transform="translate(594.43 503.33)" class="anchor-7" fill="#80e2d6"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#80e2d6"/><circle r="4"/></g></g></svg>
+            <svg class="orbit-narrow" viewBox="0 0 360 510" aria-hidden="true">
+              <g fill="none" stroke="var(--sky)" stroke-opacity=".65">
+                <circle cx="180" cy="297" r="88"/>
+                <circle cx="180" cy="297" r="83" stroke-width="2" stroke-dasharray="1 5"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6">
+                <path d="M180 209V89M111 242L82 191M249 242L278 191M94 315H83M266 315H277M142 376L107 414M218 376L253 414"/>
+              </g>
+              <g stroke="var(--page)" stroke-width="2">
+                <circle cx="180" cy="209" r="4.6" fill="var(--lilac)"/>
+                <circle cx="111" cy="242" r="4.6" fill="var(--iris)"/>
+                <circle cx="249" cy="242" r="4.6" fill="var(--iris)"/>
+                <circle cx="94" cy="315" r="4.6" fill="var(--sea)"/>
+                <circle cx="266" cy="315" r="4.6" fill="var(--sea)"/>
+                <circle cx="142" cy="376" r="4.6" fill="var(--sky)"/>
+                <circle cx="218" cy="376" r="4.6" fill="var(--sky)"/>
+              </g>
+            </svg>
+            <a class="model-art" href="assets/earth-system.svg" data-caption="Seven primitive equations in an Earth system model" aria-label="Enlarge the globe and all seven equations">
+              <img src="assets/earth-system.svg" width="1800" height="1145" loading="lazy" alt="A globe with an atmospheric model grid, surrounded by seven stationary equations.">
+            </a>
+            <dl class="equation-list">
+              <div class="law hydrostatic">
+                <dt><button type="button" data-law="3" aria-haspopup="dialog">Hydrostatic balance</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>z</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>ρ</mi><mi>g</mi></math></dd>
+                <dd hidden>Air pressure decreases with height. In hydrostatic balance, the upward pressure force on a layer of air balances its weight.</dd>
+              </div>
+              <div class="law zonal">
+                <dt><button type="button" data-law="1" aria-haspopup="dialog">Zonal momentum</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi mathvariant="normal">D</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">D</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mi>f</mi><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mspace width="0.12em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>x</mi></mrow></mfrac><mo>+</mo><msub><mi>F</mi><mi>x</mi></msub></math></dd>
+                <dd hidden>A pressure difference accelerates air in the east–west direction. Earth’s rotation couples that motion to the north–south wind, and friction can slow or redirect the flow.</dd>
+              </div>
+              <div class="law meridional">
+                <dt><button type="button" data-law="2" aria-haspopup="dialog">Meridional momentum</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi mathvariant="normal">D</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">D</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>f</mi><mi>u</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mspace width="0.12em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>y</mi></mrow></mfrac><mo>+</mo><msub><mi>F</mi><mi>y</mi></msub></math></dd>
+                <dd hidden>This equation tracks the north–south wind. A north–south pressure gradient, the Coriolis effect on the east–west wind and friction all contribute to its acceleration.</dd>
+              </div>
+              <div class="law continuity">
+                <dt><button type="button" data-law="4" aria-haspopup="dialog">Mass continuity</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>ρ</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>⋅</mo><mrow><mo>(</mo><mi>ρ</mi><mi>𝐕</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math></dd>
+                <dd hidden>If more air flows into a fixed grid cell than flows out, the density of air in that cell increases. The continuity equation accounts for this change.</dd>
+              </div>
+              <div class="law thermal">
+                <dt><button type="button" data-law="5" aria-haspopup="dialog">Thermodynamics</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>c</mi><mi>p</mi></msub><mfrac><mrow><mi mathvariant="normal">D</mi><mi>T</mi></mrow><mrow><mi mathvariant="normal">D</mi><mi>t</mi></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mspace width="0.12em"/><mfrac><mrow><mi mathvariant="normal">D</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>Q</mi></math></dd>
+                <dd hidden>An air parcel can cool as it expands or warm as it compresses. It also gains or loses heat through processes such as radiation and condensation. Smoke can change how much sunlight the atmosphere absorbs.</dd>
+              </div>
+              <div class="law moisture">
+                <dt><button type="button" data-law="6" aria-haspopup="dialog">Water vapor</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mrow><mi mathvariant="normal">D</mi><mi>q</mi></mrow><mrow><mi mathvariant="normal">D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>S</mi><mi>q</mi></msub></math></dd>
+                <dd hidden>This equation follows water vapor in a moving air parcel. Evaporation adds vapor and condensation removes it.</dd>
+              </div>
+              <div class="law state">
+                <dt><button type="button" data-law="7" aria-haspopup="dialog">Equation of state</button></dt>
+                <dd><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>p</mi><mo>=</mo><mi>ρ</mi><msub><mi>R</mi><mi>d</mi></msub><msub><mi>T</mi><mi>v</mi></msub></math></dd>
+                <dd hidden>The equation of state links air pressure, density and temperature. Virtual temperature accounts for the effect of water vapor on air density.</dd>
+              </div>
+            </dl>
+          </div>
+        </figure>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div><strong>Precious Ebiendele</strong><p>Atmospheric scientist</p></div>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <div class="socials" role="group" aria-label="Social profiles">
+          <a href="https://www.linkedin.com/in/ebiendele-precious-326435159/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=uAX-xsEAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg class="icon scholar" aria-hidden="true"><use href="#i-scholar"/></svg></a>
+          <a href="https://github.com/precious95" aria-label="GitHub" title="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <a class="top" href="#home" aria-label="Back to top" hidden><svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a>
+  <dialog id="panel">
+    <button type="button" class="close" aria-label="Close dialog" autofocus>×</button>
+    <div class="panel-content"></div>
+  </dialog>
+  <script type="text/plain" id="Ebiendele2026Dust">
+@article{Ebiendele2026Dust,
+  author  = {Ebiendele, Precious and Adebiyi, Adeyemi A. and Abatzoglou, John T. and Ardon-Dryer, Karin and Kibria, Md. Minhazul and Hogle, Cade},
+  title   = {Characterization and Meteorological Drivers of Dust Events Over {California's Central Valley}},
+  journal = {Journal of Geophysical Research: Atmospheres},
+  year    = {2026},
+  volume  = {131},
+  number  = {18},
+  pages   = {e2026JD046348},
+  doi     = {10.1029/2026JD046348},
+  url     = {https://doi.org/10.1029/2026JD046348}
+}
+  </script>
+  <script type="text/plain" id="Kalashnikov2026Heatwaves">
+@article{Kalashnikov2026Heatwaves,
+  author  = {Kalashnikov, Dmitri A. and Abatzoglou, John T. and Williams, Emily L. and Yin, Cong and Gurazada, Madhulika and Kumar, Mukesh and Thomas, Ashwin P. and Ebiendele, Precious E.},
+  title   = {Heatwaves enable wildfire activity in the western {United States}},
+  journal = {Science Advances},
+  year    = {2026},
+  volume  = {12},
+  number  = {25},
+  pages   = {eaea1277},
+  doi     = {10.1126/sciadv.aea1277},
+  url     = {https://doi.org/10.1126/sciadv.aea1277}
+}
+  </script>
+  <script type="text/plain" id="Adigun2026Solar">
+@article{Adigun2026Solar,
+  author  = {Adigun, Paul and Dairaku, Koji and Ebiendele, Precious},
+  title   = {Physics-constrained deep learning bias correction of {CMIP6} solar radiation over {Africa} and its implications for solar power planning in a changing climate},
+  journal = {Renewable Energy},
+  year    = {2026},
+  volume  = {256},
+  number  = {Part I},
+  pages   = {124658},
+  doi     = {10.1016/j.renene.2025.124658},
+  url     = {https://doi.org/10.1016/j.renene.2025.124658}
+}
+  </script>
+  <script type="text/plain" id="Ebiendele2025Downscaling">
+@article{Ebiendele2025Downscaling,
+  author  = {Ebiendele, Precious and Dairaku, Koji and Adigun, Paul},
+  title   = {{DEEP} learning downscaling of {West Africa} summer monsoon precipitation flow: exploring added value},
+  journal = {Climate Dynamics},
+  year    = {2025},
+  volume  = {63},
+  number  = {10},
+  pages   = {410},
+  doi     = {10.1007/s00382-025-07865-8},
+  url     = {https://doi.org/10.1007/s00382-025-07865-8}
+}
+  </script>
+  <script type="text/plain" id="Ebiendele2026Atlantic">
+@misc{Ebiendele2026Atlantic,
+  author       = {Ebiendele, Precious and Adebiyi, Adeyemi A. and Abatzoglou, John and Kramer, Ryan J. and Akinsanola, Akintomide A. and Adigun, Paul and Chang, Ian},
+  title        = {Northward Dust-Induced Shift of Tropical {Atlantic} Precipitation in {CMIP6} Models},
+  year         = {2026},
+  howpublished = {{EarthArXiv} preprint, version 2},
+  doi          = {10.31223/X5ZN45},
+  url          = {https://doi.org/10.31223/X5ZN45}
+}
+  </script>
+</body>
+</html>

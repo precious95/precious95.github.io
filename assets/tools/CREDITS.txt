@@ -1,0 +1,8 @@
+The Python and PyTorch icons are from Devicon (MIT license in Devicon-LICENSE.txt).
+https://github.com/devicons/devicon/blob/master/icons/python/python-original.svg
+https://github.com/devicons/devicon/blob/master/icons/pytorch/pytorch-original.svg
+
+NCAR Command Language (NCL) logo, NCAR/UCAR
+https://www.ncl.ucar.edu/Images/NCLLogoWithoutText.jpg
+
+Product names and logos belong to their respective owners.
