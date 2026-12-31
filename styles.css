@@ -77,7 +77,7 @@ img { display:block;max-width:100%;height:auto }
 /* Introduction */
 #home { scroll-margin-top:var(--bar) }
 .hero { padding-top:clamp(80px,12.5vh,136px);padding-bottom:66px }
-.hero-main { display:grid;grid-template-columns:var(--inset) 42% 36%;align-items:center }
+.hero-main { display:grid;grid-template-columns:var(--inset) 44% minmax(0,1fr);align-items:center }
 .socials { display:flex;align-items:center;gap:16px }
 .hero .socials { flex-direction:column;justify-self:start;gap:14px;margin-left:-6px }
 .socials a { width:34px;height:31px;display:grid;place-items:center;color:var(--purple) }
@@ -90,9 +90,8 @@ img { display:block;max-width:100%;height:auto }
 .intro p:not(.occupation) { max-width:380px;line-height:1.6 }
 .intro .button { margin-top:28px }
 .photo,.japan,.figure-image { display:block;cursor:zoom-in }
-.photo { color:var(--purple) }
-.photo:hover { color:#644ade }
-.photo svg { display:block;width:100%;height:auto }
+.photo { min-width:0;border-radius:9px }
+.photo img { width:100%;height:auto;border-radius:inherit }
 .scroll { display:inline-flex;align-items:center;gap:5px;margin:clamp(65px,8.6vh,92px) 0 0 calc(var(--inset) - 5px);color:var(--title);font-size:.875rem;font-weight:500 }
 .scroll .icon { color:var(--link) }
 .scroll .mouse { height:30px;width:30px;stroke-width:1.65 }
@@ -455,7 +454,7 @@ dialog.media { width:fit-content;overflow:hidden }
 @media (max-width:975px) {
   :root { --inset:9% }
   #nav { gap:24px }
-  .hero-main { grid-template-columns:var(--inset) 49% 40% }
+  .hero-main { grid-template-columns:var(--inset) 48% minmax(0,1fr) }
   .intro { padding-right:24px }
   .about-grid,.study,.topics,.connect { gap:5vw }
   .top { right:12px;bottom:22px }
@@ -480,7 +479,7 @@ dialog.media { width:fit-content;overflow:hidden }
   .occupation { font-size:1.13rem }
   .heading { margin-bottom:45px }
   .hero { padding-top:88px;padding-bottom:44px }
-  .hero-main { grid-template-columns:var(--inset) 50% 41% }
+  .hero-main { grid-template-columns:var(--inset) 49% minmax(0,1fr) }
   .block { padding:38px 0 62px }
   .scroll { margin-top:55px }
   .bio,.case-text,.intro p:not(.occupation),.connect { font-size:.94rem }
@@ -508,7 +507,7 @@ dialog.media { width:fit-content;overflow:hidden }
   .hero { padding:31px 0 22px }
   .hero-main { grid-template-columns:15% 1fr;row-gap:28px }
   .hero .socials { grid-row:1;margin-left:-4px }
-  .photo { grid-column:2;grid-row:1;width:min(85%,248px);justify-self:center;margin-left:-11% }
+  .photo { grid-column:2;grid-row:1;width:100% }
   .intro { grid-column:1/-1;padding:0 }
   h1 { font-size:clamp(1.9rem,8.6vw,2.38rem) }
   h2 { font-size:1.75rem }
