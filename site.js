@@ -69,6 +69,53 @@ window.addEventListener("resize",trackPage);
 trackPage();
 
 
+// Keep the first photo in place until the visitor chooses another one.
+const portraits = document.querySelector(".portraits");
+if (portraits) {
+  const photos = [...portraits.querySelectorAll(".photo")];
+  const controls = portraits.querySelector(".portrait-controls");
+  const dots = controls.querySelectorAll(".portrait-marker span");
+  const status = portraits.querySelector(".portrait-status");
+  const frame = portraits.querySelector(".portrait-frame");
+  let current = 0;
+  function changePhoto(step) {
+    const moveFocus = document.activeElement === photos[current];
+    photos[current].hidden = true;
+    dots[current].classList.remove("current");
+    current = (current + step + photos.length) % photos.length;
+    const next = photos[current];
+    next.hidden = false;
+    dots[current].classList.add("current");
+    status.textContent = "Photo " + (current + 1) + " of " + photos.length + ". " + next.dataset.caption + ".";
+    if (moveFocus) next.focus({preventScroll:true});
+  }
+  controls.hidden = false;
+  controls.querySelectorAll("button").forEach((button, i) => {
+    button.addEventListener("click", () => changePhoto(i === 0 ? -1 : 1));
+  });
+  portraits.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    changePhoto(event.key === "ArrowRight" ? 1 : -1);
+  });
+  let start = null;
+  frame.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  frame.addEventListener("touchcancel", () => { start = null; });
+  frame.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (event.cancelable) event.preventDefault();
+      changePhoto(dx < 0 ? 1 : -1);
+    }
+  }, {passive:false});
+}
+
 // Dialogs work with Escape and return focus to the link that opened them.
 const panel = document.querySelector("#panel");
 const content = panel.querySelector(".panel-content");

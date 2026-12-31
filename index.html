@@ -18,8 +18,8 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,12 +83,25 @@
         <div class="intro">
           <h1 id="hello">Hi, I’m Precious</h1>
           <p class="occupation">Atmospheric scientist</p>
-          <p>I study dust and wildfire smoke aerosols in the western United States. I also develop deep learning emulators that downscale climate data to high-resolution grids for environmental impact studies.</p>
+          <p>I study dust and wildfire smoke aerosols in western United States. I also develop deep learning emulators that downscale climate data to high-resolution grids for environmental impact studies.</p>
           <a class="button" href="#contact">Contact Me <svg class="icon send" aria-hidden="true"><use href="#i-send"/></svg></a>
         </div>
-        <a class="photo" href="assets/agu.webp" data-caption="At the American Geophysical Union meeting" aria-label="Enlarge my AGU photograph">
-          <img src="assets/agu.webp" width="2048" height="1536" fetchpriority="high" alt="Precious Ebiendele standing beside the large AGU letters at the American Geophysical Union meeting">
-        </a>
+        <div class="portraits" role="group" aria-label="Photographs of Precious" aria-roledescription="carousel">
+          <div class="portrait-frame">
+            <a class="photo" href="assets/agu.webp?v=2" data-caption="At the American Geophysical Union meeting" aria-label="Enlarge my AGU photograph">
+              <img src="assets/agu.webp?v=2" width="738" height="598" fetchpriority="high" alt="Precious Ebiendele standing beside the AGU letters at the American Geophysical Union meeting">
+            </a>
+            <a class="photo nasa" href="assets/nasa-exhibit.webp" data-caption="At a NASA exhibit" aria-label="Enlarge my NASA exhibit photograph" hidden>
+              <img src="assets/nasa-exhibit.webp" width="1152" height="2048" fetchpriority="low" alt="Precious Ebiendele beside a flight suit at a NASA exhibit">
+            </a>
+          </div>
+          <div class="portrait-controls" hidden>
+            <button type="button" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <span class="portrait-marker" aria-hidden="true"><span class="current"></span><span></span></span>
+            <button type="button" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+          <span class="portrait-status" role="status" aria-atomic="true">Photo 1 of 2. At the American Geophysical Union meeting.</span>
+        </div>
       </div>
       <a href="#about" class="scroll"><svg class="icon mouse" aria-hidden="true"><use href="#i-mouse"/></svg> Scroll down <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
     </section>

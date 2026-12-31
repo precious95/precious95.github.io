@@ -90,8 +90,24 @@ img { display:block;max-width:100%;height:auto }
 .intro p:not(.occupation) { max-width:380px;line-height:1.6 }
 .intro .button { margin-top:28px }
 .photo,.japan,.figure-image { display:block;cursor:zoom-in }
-.photo { min-width:0;border-radius:9px }
-.photo img { width:100%;height:auto;border-radius:inherit }
+/* The frame belongs to the homepage, not to the larger photo in the dialog. */
+.portraits { width:100%;max-width:414px;justify-self:center;min-width:0 }
+.portrait-frame {
+  position:relative;aspect-ratio:738 / 598;border-radius:50%;
+  border:2px solid var(--link);padding:5px;
+}
+.photo { height:100%;border-radius:inherit;overflow:hidden;touch-action:pan-y pinch-zoom }
+.photo img { width:100%;height:100%;object-fit:cover;user-select:none }
+.photo.nasa img { object-position:50% 46% }
+.portrait-controls { display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px }
+.portrait-controls button { display:grid;place-items:center;width:44px;height:44px;border-radius:50% }
+.portrait-controls button:hover,.portrait-controls button:focus-visible { background:var(--tint) }
+.portrait-controls button:first-child .icon { transform:rotate(90deg) }
+.portrait-controls button:last-child .icon { transform:rotate(-90deg) }
+.portrait-marker { display:flex;gap:8px }
+.portrait-marker span { width:8px;height:8px;border:1px solid var(--link);border-radius:50% }
+.portrait-marker .current { background:var(--link) }
+.portrait-status { position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap }
 .scroll { display:inline-flex;align-items:center;gap:5px;margin:clamp(65px,8.6vh,92px) 0 0 calc(var(--inset) - 5px);color:var(--title);font-size:.875rem;font-weight:500 }
 .scroll .icon { color:var(--link) }
 .scroll .mouse { height:30px;width:30px;stroke-width:1.65 }
@@ -505,9 +521,12 @@ dialog.media { width:fit-content;overflow:hidden }
   #nav.open { flex-direction:column;align-items:stretch;padding:6px max(22px,calc((100% - 460px)/2)) 24px;gap:0 }
   #nav.open a { text-align:left }
   .hero { padding:31px 0 22px }
-  .hero-main { grid-template-columns:15% 1fr;row-gap:28px }
+  .hero-main { grid-template-columns:15% 1fr;row-gap:12px }
   .hero .socials { grid-row:1;margin-left:-4px }
-  .photo { grid-column:2;grid-row:1;width:100% }
+  .portraits { grid-column:2;grid-row:1 }
+  .portrait-frame { padding:3px }
+  .portrait-controls { margin-top:1px }
+  .hero .socials { margin-bottom:45px }
   .intro { grid-column:1/-1;padding:0 }
   h1 { font-size:clamp(1.9rem,8.6vw,2.38rem) }
   h2 { font-size:1.75rem }
