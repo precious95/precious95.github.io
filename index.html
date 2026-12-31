@@ -18,8 +18,8 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="site.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -319,25 +319,28 @@
       </div>
       <section id="earth-system" aria-label="Interactive globe and atmospheric equations">
         <!-- Globe terrain from Natural Earth II. Cloud data by Reto Stöckli, NASA Goddard, Blue Marble (2002). -->
+        <dialog class="earth-viewer" aria-label="Expanded globe and atmospheric equations">
+          <button type="button" class="close" aria-label="Close expanded globe" autofocus>×</button>
+        </dialog>
         <figure class="earth">
           <div class="orbit">
             <svg class="orbit-lines" viewBox="0 0 1000 636" aria-hidden="true"><defs><linearGradient id="orb-colors" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#b8a0ff"/><stop offset=".56" stop-color="#80beff"/><stop offset="1" stop-color="#70e4d8"/></linearGradient></defs><g fill="none"><circle cx="500" cy="318" r="208" stroke="url(#orb-colors)" stroke-width="1.1" opacity=".72"/><path stroke="url(#orb-colors)" d="M508.75 123.2L508.88 120.2M517.48 123.79L517.75 120.8M526.18 124.76L526.58 121.79M534.82 126.13L535.35 123.18M543.39 127.89L544.73 122.04M551.88 130.03L552.68 127.14M560.26 132.54L561.19 129.69M568.52 135.43L569.57 132.63M576.64 138.69L577.82 135.93M584.61 142.31L587.21 136.91M592.4 146.28L593.83 143.64M600.02 150.6L601.55 148.03M607.42 155.26L609.08 152.75M614.62 160.24L616.38 157.81M621.58 165.54L625.32 160.85M628.3 171.15L630.27 168.89M634.76 177.06L636.83 174.89M640.94 183.24L643.11 181.17M646.85 189.7L649.11 187.73M657.76 203.38L660.19 201.62M662.74 210.58L665.25 208.92M667.4 217.98L669.97 216.45M671.72 225.6L674.36 224.17M675.69 233.39L681.09 230.79M679.31 241.36L682.07 240.18M682.57 249.48L685.37 248.43M685.46 257.74L688.31 256.81M687.97 266.12L690.86 265.32M690.11 274.61L695.96 273.27M691.87 283.18L694.82 282.65M693.24 291.82L696.21 291.42M694.21 300.52L697.2 300.25M694.8 309.25L697.8 309.12M695 318L701 318M694.8 326.75L697.8 326.88M694.21 335.48L697.2 335.75M693.24 344.18L696.21 344.58M691.87 352.82L694.82 353.35M687.97 369.88L690.86 370.68M685.46 378.26L688.31 379.19M682.57 386.52L685.37 387.57M679.31 394.64L682.07 395.82M675.69 402.61L681.09 405.21M671.72 410.4L674.36 411.83M667.4 418.02L669.97 419.55M662.74 425.42L665.25 427.08M657.76 432.62L660.19 434.38M652.46 439.58L657.15 443.32M646.85 446.3L649.11 448.27M640.94 452.76L643.11 454.83M634.76 458.94L636.83 461.11M628.3 464.85L630.27 467.11M621.58 470.46L625.32 475.15M614.62 475.76L616.38 478.19M607.42 480.74L609.08 483.25M600.02 485.4L601.55 487.97M592.4 489.72L593.83 492.36M576.64 497.31L577.82 500.07M568.52 500.57L569.57 503.37M560.26 503.46L561.19 506.31M551.88 505.97L552.68 508.86M543.39 508.11L544.73 513.96M534.82 509.87L535.35 512.82M526.18 511.24L526.58 514.21M517.48 512.21L517.75 515.2M508.75 512.8L508.88 515.8M500 513L500 519M491.25 512.8L491.12 515.8M482.52 512.21L482.25 515.2M473.82 511.24L473.42 514.21M465.18 509.87L464.65 512.82M456.61 508.11L455.27 513.96M448.12 505.97L447.32 508.86M439.74 503.46L438.81 506.31M431.48 500.57L430.43 503.37M423.36 497.31L422.18 500.07M407.6 489.72L406.17 492.36M399.98 485.4L398.45 487.97M392.58 480.74L390.92 483.25M385.38 475.76L383.62 478.19M378.42 470.46L374.68 475.15M371.7 464.85L369.73 467.11M365.24 458.94L363.17 461.11M359.06 452.76L356.89 454.83M353.15 446.3L350.89 448.27M347.54 439.58L342.85 443.32M342.24 432.62L339.81 434.38M337.26 425.42L334.75 427.08M332.6 418.02L330.03 419.55M328.28 410.4L325.64 411.83M324.31 402.61L318.91 405.21M320.69 394.64L317.93 395.82M317.43 386.52L314.63 387.57M314.54 378.26L311.69 379.19M312.03 369.88L309.14 370.68M308.13 352.82L305.18 353.35M306.76 344.18L303.79 344.58M305.79 335.48L302.8 335.75M305.2 326.75L302.2 326.88M305 318L299 318M305.2 309.25L302.2 309.12M305.79 300.52L302.8 300.25M306.76 291.82L303.79 291.42M308.13 283.18L305.18 282.65M309.89 274.61L304.04 273.27M312.03 266.12L309.14 265.32M314.54 257.74L311.69 256.81M317.43 249.48L314.63 248.43M320.69 241.36L317.93 240.18M324.31 233.39L318.91 230.79M328.28 225.6L325.64 224.17M332.6 217.98L330.03 216.45M337.26 210.58L334.75 208.92M342.24 203.38L339.81 201.62M353.15 189.7L350.89 187.73M359.06 183.24L356.89 181.17M365.24 177.06L363.17 174.89M371.7 171.15L369.73 168.89M378.42 165.54L374.68 160.85M385.38 160.24L383.62 157.81M392.58 155.26L390.92 152.75M399.98 150.6L398.45 148.03M407.6 146.28L406.17 143.64M415.39 142.31L412.79 136.91M423.36 138.69L422.18 135.93M431.48 135.43L430.43 132.63M439.74 132.54L438.81 129.69M448.12 130.03L447.32 127.14M456.61 127.89L455.27 122.04M465.18 126.13L464.65 123.18M473.82 124.76L473.42 121.79M482.52 123.79L482.25 120.8M491.25 123.2L491.12 120.2" opacity=".55" stroke-width="1.3"/><path d="M338.35 187.1 L305 145" stroke="#a9b4ff" stroke-width="1.3" opacity=".67"/><path d="M661.65 187.1 L695 145" stroke="#a9b4ff" stroke-width="1.3" opacity=".67"/><path d="M500 110 L500 94" stroke="#c4afff" stroke-width="1.3" opacity=".67"/><path d="M296.55 361.25 L255 358" stroke="#8fd6ff" stroke-width="1.3" opacity=".67"/><path d="M703.45 361.25 L745 358" stroke="#8fd6ff" stroke-width="1.3" opacity=".67"/><path d="M405.57 503.33 L365 534" stroke="#80e2d6" stroke-width="1.3" opacity=".67"/><path d="M594.43 503.33 L635 534" stroke="#80e2d6" stroke-width="1.3" opacity=".67"/><g transform="translate(338.35 187.1)" class="anchor-1" fill="#a9b4ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#a9b4ff"/><circle r="4"/></g><g transform="translate(661.65 187.1)" class="anchor-2" fill="#a9b4ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#a9b4ff"/><circle r="4"/></g><g transform="translate(500 110)" class="anchor-3" fill="#c4afff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#c4afff"/><circle r="4"/></g><g transform="translate(296.55 361.25)" class="anchor-4" fill="#8fd6ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#8fd6ff"/><circle r="4"/></g><g transform="translate(703.45 361.25)" class="anchor-5" fill="#8fd6ff"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#8fd6ff"/><circle r="4"/></g><g transform="translate(405.57 503.33)" class="anchor-6" fill="#80e2d6"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#80e2d6"/><circle r="4"/></g><g transform="translate(594.43 503.33)" class="anchor-7" fill="#80e2d6"><circle r="11" opacity=".13"/><circle r="7.8" fill="#191d36" stroke="currentColor" stroke-width="1" style="color:#80e2d6"/><circle r="4"/></g></g></svg>
-            <svg class="orbit-narrow" viewBox="0 0 360 510" aria-hidden="true">
+            <svg class="orbit-narrow" viewBox="0 0 360 550" aria-hidden="true">
               <g fill="none" stroke="var(--sky)" stroke-opacity=".65">
-                <circle cx="180" cy="297" r="88"/>
-                <circle cx="180" cy="297" r="83" stroke-width="2" stroke-dasharray="1 5"/>
+                <circle cx="180" cy="315" r="94"/>
+                <circle cx="180" cy="315" r="90" stroke-width="2" stroke-dasharray="1 5"/>
               </g>
               <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6">
-                <path d="M180 209V89M111 242L82 191M249 242L278 191M94 315H83M266 315H277M142 376L107 414M218 376L253 414"/>
+                <path d="M180 221V86M106 257L78 196M254 257L282 196M133 396L96 438M227 396L264 438"/>
               </g>
               <g stroke="var(--page)" stroke-width="2">
-                <circle cx="180" cy="209" r="4.6" fill="var(--lilac)"/>
-                <circle cx="111" cy="242" r="4.6" fill="var(--iris)"/>
-                <circle cx="249" cy="242" r="4.6" fill="var(--iris)"/>
-                <circle cx="94" cy="315" r="4.6" fill="var(--sea)"/>
-                <circle cx="266" cy="315" r="4.6" fill="var(--sea)"/>
-                <circle cx="142" cy="376" r="4.6" fill="var(--sky)"/>
-                <circle cx="218" cy="376" r="4.6" fill="var(--sky)"/>
+                <circle cx="180" cy="221" r="4.6" fill="var(--lilac)"/>
+                <circle cx="106" cy="257" r="4.6" fill="var(--iris)"/>
+                <circle cx="254" cy="257" r="4.6" fill="var(--iris)"/>
+                <circle cx="86" cy="315" r="4.6" fill="var(--sea)"/>
+                <circle cx="274" cy="315" r="4.6" fill="var(--sea)"/>
+                <circle cx="133" cy="396" r="4.6" fill="var(--sky)"/>
+                <circle cx="227" cy="396" r="4.6" fill="var(--sky)"/>
               </g>
             </svg>
             <a class="model-art" href="assets/earth-system.svg" data-caption="Seven primitive equations in an Earth system model" aria-label="Enlarge the globe and all seven equations">

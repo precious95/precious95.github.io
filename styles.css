@@ -267,37 +267,138 @@ article { display:grid;grid-template-columns:21% minmax(0,1fr);gap:5%;padding:33
   .zonal { left:17% }
   .meridional { left:83% }
 }
-@media(max-width:720px) {
-  #earth-system { margin-top:40px;padding-top:30px }
-  .earth { max-width:471px }
-  .orbit { aspect-ratio:360/510;background:radial-gradient(circle at 50% 58.24%,#7083e737,transparent 37%) }
+/* Phone portrait. Keep the SVG and its labels in one 360 by 550 coordinate system. */
+@media (max-width:720px) {
+  #earth-system { margin:40px -11px 0;padding-top:20px }
+  .earth { width:100%;max-width:500px;margin-inline:auto }
+  .orbit { aspect-ratio:360/550;background:radial-gradient(circle at 50% 57.273%,#7083e737,transparent 38%) }
   .orbit-lines { display:none }
   .orbit-narrow { display:block;color:var(--iris) }
-  .model-art { width:42%;top:58.235% }
-  .state dd:not([hidden]) { min-height:1.94em }
-  .law { width:48%;gap:7px }
-  .law dt { font-size:clamp(.84rem,3.95cqw,.94rem);white-space:normal;text-wrap:balance }
-  .law math { font-size:clamp(.82rem,4.25cqw,1.15rem) }
-  .hydrostatic { top:8.7%;width:75% }
-  .zonal,.meridional { top:27.6% }
-  .zonal,.continuity { left:23.8% }
-  .meridional,.thermal { left:76.2% }
-  .continuity,.thermal { top:91% }
-  .moisture,.state { top:60.5%;width:22% }
-  .moisture { left:10.7% }
-  .state { left:89.3% }
-  .moisture dt,.state dt { font-size:clamp(.8rem,3.88cqw,.93rem) }
-  .state math { font-size:clamp(.76rem,4cqw,1.13rem) }
+  .model-art { width:47%;top:57.273% }
+  .law { width:48.5%;gap:6px }
+  .law dt { font-size:clamp(.89rem,4.05cqw,1.08rem);white-space:normal;text-wrap:balance }
+  .law math { font-size:clamp(1rem,5cqw,1.35rem) }
+  .law button::after { inset:-5px -1px }
+  .hydrostatic { top:7.6%;width:73% }
+  .zonal,.meridional { top:25.5% }
+  .zonal,.continuity { left:24.6% }
+  .meridional,.thermal { left:75.4% }
+  .zonal dt,.meridional dt { max-width:9em }
+  .zonal math,.meridional math { font-size:min(4.4cqw,1.3rem) }
+  .continuity,.thermal { top:90.5% }
+  .moisture,.state { top:57.273%;width:22.5% }
+  .moisture { left:11.2% }
+  .state { left:88.8% }
+  .moisture dt,.state dt { font-size:clamp(.855rem,3.95cqw,1rem) }
+  .state dd:not([hidden]) { min-height:2em }
+  .state math { font-size:min(4.8cqw,1.28rem) }
 }
-@media(max-width:385px) {
-  .zonal dt,.meridional dt { max-width:112px }
+@media (max-width:510px) {
+  .zonal math,.meridional math { font-size:min(4.73cqw,1.32rem) }
 }
-@media(max-width:360px) {
-  .law dt { font-size:.8rem }
-  .law math { font-size:4.25cqw }
-  .state math { font-size:3.9cqw }
+@media (max-width:360px) {
+  #earth-system { padding-top:12px }
   .law-explanation { padding:6px }
-  .law-explanation math { font-size:1.16rem }
+}
+
+/* The phone viewer reuses the interactive diagram and never needs horizontal panning. */
+dialog.earth-viewer {
+  width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+  margin:0;border-radius:0;background:var(--page);overscroll-behavior:contain;
+  padding:max(8px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+}
+.earth-viewer[open] { display:flex }
+.earth-viewer .earth { margin:auto;width:100%;flex:none }
+.earth-viewer .close {
+  position:fixed;top:max(3px,env(safe-area-inset-top));right:max(3px,env(safe-area-inset-right));
+  width:44px;height:44px;border-radius:50%;
+}
+.earth-viewer .close:focus-visible { outline-offset:-4px }
+.earth-viewer .model-art { cursor:zoom-out }
+.earth-viewer .orbit::before {
+  content:"";pointer-events:none;aspect-ratio:1;border-radius:50%;
+  outline:1px solid var(--iris);outline-offset:4px;
+  border:2px dotted var(--sky);opacity:.6;
+}
+@media (max-width:720px) {
+  .earth-viewer .earth { max-width:556px }
+  .earth-viewer .orbit {
+    --size:clamp(56cqw,100dvh - 372px,74cqw);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"top top" "west east" "globe globe" "water state" "mass heat";
+    row-gap:clamp(12px,2.7dvh,28px);place-items:center;aspect-ratio:auto;
+    background:radial-gradient(closest-side at 50% 50%,#7083e733,transparent);
+  }
+  .earth-viewer .orbit-narrow { display:none }
+  .earth-viewer .equation-list { display:contents }
+  .earth-viewer .law,.earth-viewer .model-art { position:relative;inset:auto;transform:none }
+  .earth-viewer .law { width:98% }
+  .earth-viewer .law dt { font-size:clamp(.9rem,4.2cqw,1.12rem);max-width:none }
+  .earth-viewer :is(.zonal,.meridional) dt { max-width:9em }
+  .earth-viewer .law math { font-size:clamp(1.05rem,5.45cqw,1.48rem) }
+  .earth-viewer :is(.zonal,.meridional) math { font-size:min(4.77cqw,1.34rem) }
+  .earth-viewer .hydrostatic { grid-area:top;width:72% }
+  .earth-viewer .continuity math { font-size:min(5.18cqw,1.43rem) }
+  .earth-viewer .zonal { grid-area:west }
+  .earth-viewer .meridional { grid-area:east }
+  .earth-viewer .moisture { grid-area:water }
+  .earth-viewer .state { grid-area:state }
+  .earth-viewer .continuity { grid-area:mass }
+  .earth-viewer .thermal { grid-area:heat }
+  .earth-viewer .model-art,.earth-viewer .orbit::before { grid-area:globe;width:var(--size) }
+  .earth-viewer .orbit::before { width:calc(var(--size) + 8px);box-sizing:border-box }
+}
+@media (min-width:511px) and (max-width:720px) {
+  .earth-viewer :is(.zonal,.meridional) math { font-size:min(4.35cqw,1.4rem) }
+}
+
+/* In landscape the three equations on each side line up around a centered sphere. */
+@media (min-width:560px) and (max-width:960px) and (max-height:540px) and (orientation:landscape) {
+  #earth-system { margin:40px calc(50% - 47.5vw) 0;padding-top:8px }
+  .earth { margin-inline:auto;width:100%;max-width:none }
+  .orbit {
+    --height:clamp(228px,100svh - var(--bar) - 28px,50cqw);
+    --size:min(31cqw,var(--height) - 96px);
+    height:var(--height);aspect-ratio:auto;display:block;
+    background:radial-gradient(closest-side at 50% 60%,#7083e733,transparent);
+  }
+  .orbit .orbit-narrow,.orbit .orbit-lines { display:none }
+  .orbit .model-art,.orbit::before {
+    position:absolute;left:50%;top:calc(50% + 35px);transform:translate(-50%,-50%);
+    width:var(--size);aspect-ratio:1;
+  }
+  .orbit::before {
+    content:"";pointer-events:none;box-sizing:border-box;border-radius:50%;width:calc(var(--size) + 8px);
+    border:2px dotted var(--sky);outline:1px solid var(--iris);outline-offset:4px;opacity:.6;
+  }
+  .orbit .law { width:32%;gap:5px }
+  .orbit .law dt { font-size:clamp(.87rem,2.34cqw,1rem);white-space:normal;max-width:none }
+  .orbit .law math { font-size:clamp(.96rem,2.9cqw,1.275rem) }
+  .orbit .law button::after { inset:-3px -1px }
+  .orbit .hydrostatic { left:50%;top:32px }
+  .orbit :is(.zonal,.continuity,.moisture) { left:16.55% }
+  .orbit :is(.meridional,.thermal,.state) { left:83.45% }
+  .orbit :is(.zonal,.meridional) { top:17% }
+  .orbit :is(.continuity,.thermal) { top:50% }
+  .orbit :is(.moisture,.state) { top:83% }
+  .earth-viewer .earth { max-width:none }
+  .earth-viewer .orbit {
+    --height:calc(100dvh - 16px);
+    --size:min(35cqw,var(--height) - 106px);
+    display:block;
+  }
+  .earth-viewer .orbit .law,.earth-viewer .orbit .model-art { position:absolute;transform:translate(-50%,-50%) }
+  .earth-viewer .orbit .model-art { top:calc(50% + 35px);left:50% }
+  .earth-viewer .orbit .law { width:31%;gap:5px }
+  .earth-viewer .orbit .law dt { font-size:clamp(.9rem,2.46cqw,1.08rem);max-width:none }
+  .earth-viewer .orbit .law math { font-size:min(2.88cqw,1.38rem) }
+  .earth-viewer .orbit :is(.zonal,.continuity,.moisture) { left:15.8% }
+  .earth-viewer .orbit :is(.meridional,.thermal,.state) { left:84.2% }
+  .earth-viewer .orbit .hydrostatic { left:50%;top:35px }
+  .earth-viewer .orbit :is(.zonal,.meridional) { top:max(23%,44px + min(5.4cqw,40px)) }
+  .earth-viewer .orbit :is(.continuity,.thermal) { top:53% }
+  .earth-viewer .orbit :is(.moisture,.state) { top:84% }
 }
 
 footer { background:#654cdc;color:#fff;padding:55px 0 62px }

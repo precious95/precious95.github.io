@@ -147,6 +147,54 @@ function addMapSelector(body, image, zoom) {
 }
 
 const hasDialog = typeof panel.showModal === "function";
+
+// Move the live figure, including the canvas, instead of scaling down the desktop SVG.
+// The equation details still use #panel, so closing one returns to the expanded view.
+const viewer = document.querySelector(".earth-viewer");
+const figure = document.querySelector("figure.earth");
+const globe = figure.querySelector(".model-art");
+const smallDisplay = matchMedia("(max-width: 720px), (max-width: 960px) and (max-height: 540px)");
+const slot = element("div");
+const enlargeLabel = globe.getAttribute("aria-label");
+function toggleEarth() {
+  if (viewer.open) return viewer.close();
+  slot.style.height = figure.getBoundingClientRect().height + "px";
+  figure.replaceWith(slot);
+  viewer.append(figure);
+  globe.setAttribute("aria-label", "Return to the page");
+  viewer.showModal();
+  viewer.scrollTop = 0;
+}
+viewer.querySelector(".close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("close", () => {
+  slot.replaceWith(figure);
+  globe.setAttribute("aria-label", enlargeLabel);
+  globe.focus({preventScroll:true});
+  // Rotation may have changed both the height of the figure and the page above it.
+  requestAnimationFrame(() => {
+    if (viewer.open) return;
+    const box = figure.getBoundingClientRect();
+    if (box.top < bar.offsetHeight || box.bottom > innerHeight) {
+      figure.parentElement.scrollIntoView({block:"start", behavior:"instant"});
+    }
+  });
+});
+
+// Tighten only the binary operators in the two longest expressions on small phones.
+// This leaves room for larger fractions and subscripts, without scaling the glyphs.
+const compactMath = matchMedia("(max-width: 510px)");
+const operators = figure.querySelectorAll(".zonal mo, .meridional mo");
+function spaceOperators() {
+  for (const op of operators) {
+    if (op.previousElementSibling?.localName === "mo") continue; // Unary minus
+    for (const side of ["lspace", "rspace"]) {
+      if (compactMath.matches) op.setAttribute(side, "0.10em");
+      else op.removeAttribute(side);
+    }
+  }
+}
+compactMath.addEventListener("change", spaceOperators);
+spaceOperators();
 if (hasDialog) {
   const compareMaps = document.getElementById("compare-maps");
   compareMaps.hidden = false;
@@ -157,6 +205,10 @@ if (hasDialog) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       pauseSequence();
+      if (link === globe && (smallDisplay.matches || viewer.open)) {
+        toggleEarth();
+        return;
+      }
       const body = element("div","media-window");
       const sourceImage = link.querySelector("img");
       const image = sourceImage ? sourceImage.cloneNode() : new Image();
