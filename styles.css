@@ -90,14 +90,14 @@ img { display:block;max-width:100%;height:auto }
 .intro p:not(.occupation) { max-width:380px;line-height:1.6 }
 .intro .button { margin-top:28px }
 .photo,.japan,.figure-image { display:block;cursor:zoom-in }
-/* The frame belongs to the homepage, not to the larger photo in the dialog. */
-.portraits { width:100%;max-width:414px;justify-self:center;min-width:0 }
-.portrait-frame {
-  position:relative;aspect-ratio:738 / 598;border-radius:50%;
-  border:2px solid var(--link);padding:5px;
-}
-.photo { height:100%;border-radius:inherit;overflow:hidden;touch-action:pan-y pinch-zoom }
-.photo img { width:100%;height:100%;object-fit:cover;user-select:none }
+/* Keep the original curved edge on both photos and show the full image in the viewer. */
+.portraits { width:100%;max-width:386px;justify-self:center;min-width:0 }
+.portrait-frame { position:relative;aspect-ratio:373 / 348;padding:4px }
+.portrait-frame::before,.portrait-frame .photo { clip-path:url("#portrait-curve") }
+.portrait-frame::before { content:"";position:absolute;inset:0;background:var(--purple);pointer-events:none }
+.portrait-frame:has(.photo:focus-visible)::before { inset:-4px;background:var(--link) }
+.photo { position:relative;height:100%;touch-action:pan-y pinch-zoom }
+.photo img { width:100%;height:100%;object-fit:cover;object-position:78% 50%;user-select:none }
 .photo.nasa img { object-position:50% 46% }
 .portrait-controls { display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px }
 .portrait-controls button { display:grid;place-items:center;width:44px;height:44px;border-radius:50% }

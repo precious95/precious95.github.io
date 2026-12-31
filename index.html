@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -35,6 +35,12 @@
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Scale the original portrait curve from its 373 × 348 bounds to the photo box. -->
+      <clipPath id="portrait-curve" clipPathUnits="objectBoundingBox">
+        <path transform="scale(0.002680965147453083 0.0028735632183908046) translate(-1069 -729)" d="M1256 729 C1364 729 1442 770 1442 864 C1442 972 1355 1077 1256 1077 C1166 1077 1069 937 1069 849 C1069 770 1153 729 1256 729Z"/>
+      </clipPath>
+    </defs>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.6A9.3 9.3 0 0 1 10.3 3a9.35 9.35 0 1 0 10.7 10.6Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m7 1-1.4 1.4M22 12h-2m-1 7-1.4-1.4M12 22v-2m-7-1 1.4-1.4M2 12h2m1-7 1.4 1.4"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>

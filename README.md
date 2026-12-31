@@ -9,7 +9,7 @@ Extract the ZIP and open `index.html` in a browser. The site works without insta
 * Change the biography, links, research descriptions, and papers in `index.html`.
 * Adjust colors and spacing at the top of `styles.css`.
 * `site.js` handles the menu, color theme, map comparison, equation explanations, citation viewer, and hourly satellite sequence.
-* Keep the original photos and dust figure in `assets/`. The homepage shows the cropped AGU photo first, followed by the NASA exhibit. Each oval links to its own image. When replacing a photo, update its link, dimensions, caption and alternative text in `index.html`.
+* Keep the original photos and dust figure in `assets/`. The homepage shows the cropped AGU photo first, followed by the NASA exhibit. Both photos use the original curved frame. Select either photo to open it without the frame. When replacing a photo, update its link, dimensions, caption and alternative text in `index.html`.
 * When adding a paper, give its article a unique data-key that matches its citation script ID. Add the same BibTeX record to `assets/selected.bib`.
 
 ## GitHub Pages
